@@ -1,0 +1,13 @@
+import express from 'express';
+import { getMessage, sendMessage } from '../controller/messageController.js';
+import isAuthenticated from '../middleware/isAuth.js';
+
+const router = express.Router();
+
+router.post('/send/:id', isAuthenticated, sendMessage);
+router.get("/:id", isAuthenticated, getMessage);
+
+
+
+
+export default router;
