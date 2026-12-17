@@ -8,15 +8,15 @@ export const userRegister = async (req, res) => {
         const { name, email, password, gender } = req.body;
 
         if(!name || !email || !password || !gender){
-            return res.status(404).json({
+            return res.status(400).json({
                 success : false,
                 message : "All field are requird"
             })
         }
 
-        const user = await User.findOne({ email });
+        const exiting = await User.findOne({ email });
 
-        if(user) {
+        if(exiting) {
             return res.status(400).json({
                 message : "name already exit try different"
             })
@@ -24,7 +24,7 @@ export const userRegister = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        await User.create({
+        const user = await User.create({
             name,
             email,
             password : hashedPassword,

@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 import cookieParser from "cookie-parser";
 import cors from 'cors';
 import connectDB from './config/db.js';
-import userRoutes from "./routes/userRoute.js";
+import userRouter from "./routes/userRoute.js";
 import messageRoutes from "./routes/messageRoute.js";
 
 dotenv.config();
@@ -12,12 +12,20 @@ const app = express();
 
 connectDB();
 
-const port = process.env.PORT || 3000;
+const port = process.env.PORT;
 
+app.use(express.urlencoded({extended : true}));
 app.use(express.json());
 app.use(cookieParser());
 
-app.use("/user", userRoutes);
+const corsOption = {
+  origin : 'http://localhost:5173',
+  credentials : true
+}
+
+app.use(cors(corsOption));
+
+app.use("/user", userRouter);
 app.use('/message', messageRoutes);
 
 app.get('/', (req, res) => {
